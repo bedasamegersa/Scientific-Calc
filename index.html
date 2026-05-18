@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#060a14" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#eef2ff" media="(prefers-color-scheme: light)">
+    <title>BEDHO Scientific Calculator</title>
+    <link rel="icon" href="assets/logo.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="bg-orbs" aria-hidden="true">
+        <span class="orb orb--1"></span>
+        <span class="orb orb--2"></span>
+        <span class="orb orb--3"></span>
+    </div>
+    <div class="app">
+        <header class="app__header">
+            <div class="brand">
+                <div class="brand__logo">
+                    <img src="assets/logo.png" alt="BEDHO Calc logo" width="48" height="48" />
+                </div>
+                <div class="brand__text">
+                    <h1>BEDHO Calc</h1>
+                    <span>Scientific • Fast • Beautiful</span>
+                </div>
+            </div>
+            <div class="toggles">
+                <button id="themeToggle" class="chip" aria-label="Toggle theme">🌙</button>
+                <div class="chip-group" role="group" aria-label="Angle unit">
+                    <button class="chip chip--active" id="degBtn" aria-pressed="true">DEG</button>
+                    <button class="chip" id="radBtn" aria-pressed="false">RAD</button>
+                </div>
+                <button id="historyToggle" class="chip" aria-expanded="false" aria-controls="historyPanel">History</button>
+            </div>
+        </header>
+
+        <main class="layout">
+            <section class="display" aria-live="polite" aria-atomic="true">
+                <div class="display__glow" aria-hidden="true"></div>
+                <div class="display__expression" id="expression" title="Expression"></div>
+                <div class="display__result" id="result" title="Result">0</div>
+            </section>
+
+            <aside class="history" id="historyPanel" aria-label="Calculation history" hidden>
+                <div class="history__header">
+                    <h2>History</h2>
+                    <button id="clearHistory" class="chip">Clear</button>
+                </div>
+                <ul id="historyList" class="history__list" role="list"></ul>
+            </aside>
+
+            <section class="pad" role="group" aria-label="Calculator keys">
+                <div class="row row--tools">
+                    <button data-action="shift" class="key key--fn" aria-pressed="false">SHIFT</button>
+                    <button data-action="mc" class="key">MC</button>
+                    <button data-action="mr" class="key">MR</button>
+                    <button data-action="mplus" class="key">M+</button>
+                    <button data-action="mminus" class="key">M-</button>
+                    <button data-action="ms" class="key">MS</button>
+                    <button data-action="backspace" class="key key--danger" aria-label="Backspace">⌫</button>
+                    <button data-action="clear" class="key key--danger">AC</button>
+                </div>
+
+                <div class="row row--scientific">
+                    <button data-insert="(" class="key">(</button>
+                    <button data-insert=")" class="key">)</button>
+                    <button data-fn="percent" class="key">%</button>
+                    <button data-fn="mod" class="key">mod</button>
+                    <button data-const="pi" class="key">π</button>
+                    <button data-const="e" class="key">e</button>
+                    <button data-fn="factorial" class="key">x!</button>
+                    <button data-fn="inv" class="key">1/x</button>
+                </div>
+
+                <div class="row row--scientific">
+                    <button data-fn="pow2" class="key">x²</button>
+                    <button data-fn="pow3" class="key">x³</button>
+                    <button data-op="^" class="key">xʸ</button>
+                    <button data-fn="sqrt" class="key">√x</button>
+                    <button data-fn="cbrt" class="key">∛x</button>
+                    <button data-fn="exp" class="key">exp</button>
+                    <button data-fn="tenpow" class="key">10ˣ</button>
+                    <button data-fn="sign" class="key">±</button>
+                </div>
+
+                <div class="row row--scientific">
+                    <button data-fn="sin" class="key">sin</button>
+                    <button data-fn="cos" class="key">cos</button>
+                    <button data-fn="tan" class="key">tan</button>
+                    <button data-fn="asin" data-alt="sin⁻¹" class="key key--alt">sin⁻¹</button>
+                    <button data-fn="acos" data-alt="cos⁻¹" class="key key--alt">cos⁻¹</button>
+                    <button data-fn="atan" data-alt="tan⁻¹" class="key key--alt">tan⁻¹</button>
+                    <button data-fn="ln" class="key">ln</button>
+                    <button data-fn="log" class="key">log</button>
+                </div>
+
+                <div class="row">
+                    <button data-num="7" class="key">7</button>
+                    <button data-num="8" class="key">8</button>
+                    <button data-num="9" class="key">9</button>
+                    <button data-op="/" class="key key--op">÷</button>
+                    <button data-op="*" class="key key--op">×</button>
+                    <button data-action="equals" class="key key--primary">=</button>
+                </div>
+
+                <div class="row">
+                    <button data-num="4" class="key">4</button>
+                    <button data-num="5" class="key">5</button>
+                    <button data-num="6" class="key">6</button>
+                    <button data-op="-" class="key key--op">−</button>
+                    <button data-op="+" class="key key--op">+</button>
+                    <button data-action="ans" class="key">ANS</button>
+                </div>
+
+                <div class="row">
+                    <button data-num="1" class="key">1</button>
+                    <button data-num="2" class="key">2</button>
+                    <button data-num="3" class="key">3</button>
+                    <button data-insert="," class="key">,</button>
+                    <button data-insert="." class="key">.</button>
+                    <button data-action="enter" class="key key--primary">Enter</button>
+                </div>
+
+                <div class="row">
+                    <button data-num="0" class="key key--zero">0</button>
+                    <button data-fn="rand" class="key">rand</button>
+                    <button data-fn="abs" class="key">abs</button>
+                    <button data-action="clear-entry" class="key">CE</button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app__footer">
+            <span>Tip: Type with your keyboard. Use Shift for inverse trig.</span>
+        </footer>
+    </div>
+
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+        <linearGradient id="accentGradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#6366f1" />
+            <stop offset="100%" stop-color="#22d3ee" />
+        </linearGradient>
+        <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="12" result="blur" />
+            <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+            </feMerge>
+        </filter>
+    </svg>
+    <script src="script.js"></script>
+</body>
+
+</html>
